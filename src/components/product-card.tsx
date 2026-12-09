@@ -7,15 +7,25 @@ type Product = (typeof products)[number];
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-md border border-[#e3dbcb] bg-white/86 shadow-sm transition hover:-translate-y-1 hover:border-[#d4b76d]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-[#e3dbcb] bg-white/86 shadow-sm transition hover:-translate-y-1 hover:border-[#d4b76d]">
       <div className="relative aspect-[4/3] bg-[#f4efe3]">
         <Image
           src={product.image}
           alt={product.alt}
           fill
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover transition-opacity duration-500 group-hover:opacity-0"
         />
+        {product.gallery[0] ? (
+          <Image
+            src={product.gallery[0].src}
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 50vw, 100vw"
+            className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-md bg-[#f4efe3] text-[#a98945]">

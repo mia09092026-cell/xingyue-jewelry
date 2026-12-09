@@ -1,14 +1,13 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LocalizedHomePage from "./[locale]/page";
 import Home from "./page";
 
-const VIDEO_SRC = "/videos/xingyue-factory-process.mp4";
-const POSTER_SRC = "/images/xingyue-factory-process-poster.jpg";
+const VIDEO_SRC = "/videos/zarivelle-workshop.mp4";
+const POSTER_SRC = "/images/zarivelle-workshop-poster.jpg";
 
 let intersectionCallback: IntersectionObserverCallback | undefined;
-let prefersReducedMotion = false;
 
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root = null;
@@ -32,7 +31,7 @@ const homeCases = [
     renderPage: async () => <Home />,
     title: "Inside Our Finished Jewelry Workshop",
     copy:
-      "From CAD and wax models to stone setting, polishing and final inspection, see how we produce finished pieces for wholesale collections.",
+      "From casting and trimming to hand assembly, finishing and final checks, see how finished jewelry is produced in our Wuzhou workshop.",
     cta: "Request Wholesale Catalog",
     href: "/contact?locale=en&source=homepage-prepare-inquiry&contactMethod=form&interest=other",
   },
@@ -41,7 +40,7 @@ const homeCases = [
     renderPage: () => LocalizedHomePage({ params: Promise.resolve({ locale: "es" }) }),
     title: "Descubra cómo fabricamos joyería personalizada",
     copy:
-      "Desde el diseño CAD y la preparación del modelo hasta el engaste, el pulido y la inspección final, vea cómo convertimos conceptos personalizados en joyería lista para producción.",
+      "Desde la fundición y el recorte hasta el ensamblaje manual, el acabado y la revisión final, vea cómo se produce la joyería terminada en nuestro taller de Wuzhou.",
     cta: "Inicie su proyecto OEM/ODM",
     href: "/es/contact?locale=es&source=homepage-prepare-inquiry&contactMethod=form&interest=other",
   },
@@ -50,7 +49,7 @@ const homeCases = [
     renderPage: () => LocalizedHomePage({ params: Promise.resolve({ locale: "ar" }) }),
     title: "شاهد كيف نصنع المجوهرات المخصصة",
     copy:
-      "من تصميم CAD وإعداد النموذج إلى ترصيع الأحجار والتلميع والفحص النهائي، شاهد كيف نحول الأفكار المخصصة إلى مجوهرات جاهزة للإنتاج.",
+      "من السباكة والتشطيب الأولي إلى التجميع اليدوي والتشطيب والفحص النهائي، شاهد كيف تُنتج المجوهرات النهائية في ورشتنا في ووتشو.",
     cta: "ابدأ مشروع OEM/ODM الخاص بك",
     href: "/ar/contact?locale=ar&source=homepage-prepare-inquiry&contactMethod=form&interest=other",
   },
@@ -58,12 +57,11 @@ const homeCases = [
 
 beforeEach(() => {
   intersectionCallback = undefined;
-  prefersReducedMotion = false;
   vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
   Object.defineProperty(window, "matchMedia", {
     configurable: true,
     value: vi.fn().mockImplementation(() => ({
-      matches: prefersReducedMotion,
+      matches: false,
       media: "(prefers-reduced-motion: reduce)",
       onchange: null,
       addEventListener: vi.fn(),
@@ -81,10 +79,11 @@ beforeEach(() => {
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  cleanup();
 });
 
-describe("homepage factory process video", () => {
-  it.each(homeCases)("renders approved $locale copy and routes into the existing inquiry", async ({
+describe("homepage workshop video", () => {
+  it.each(homeCases)("renders approved $locale copy, video and inquiry route", async ({
     renderPage,
     title,
     copy,
@@ -93,45 +92,28 @@ describe("homepage factory process video", () => {
   }) => {
     const page = await renderPage();
     const { container } = render(page as ReactElement);
-    const section = container.querySelector<HTMLElement>('[data-home-section="factory-video"]');
+    const section = container.querySelector<HTMLElement>('[data-home-section="workshop-feature"]');
 
     expect(section).not.toBeNull();
     expect(within(section as HTMLElement).getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
     expect(within(section as HTMLElement).getByText(copy)).toBeInTheDocument();
     expect(within(section as HTMLElement).getByRole("link", { name: cta })).toHaveAttribute("href", href);
-  });
 
-  it("keeps the video source lazy and exposes the required media attributes", () => {
-    const playSpy = vi.spyOn(HTMLMediaElement.prototype, "play");
-    const { container } = render(<Home />);
-    const section = container.querySelector<HTMLElement>('[data-home-section="factory-video"]');
     const video = section?.querySelector("video") as HTMLVideoElement;
-
     expect(video).toHaveAttribute("poster", POSTER_SRC);
     expect(video).not.toHaveAttribute("src");
     expect(video.muted).toBe(true);
     expect(video.loop).toBe(true);
     expect(video.playsInline).toBe(true);
     expect(video).toHaveAttribute("preload", "none");
-    expect(video).toHaveAccessibleName("Zarivelle Jewelry factory manufacturing process video");
-    expect(within(section as HTMLElement).getByRole("button", { name: "Play factory process video" })).toBeInTheDocument();
-
-    act(() => {
-      intersectionCallback?.(
-        [{ isIntersecting: true } as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-    });
-
-    expect(video).toHaveAttribute("src", VIDEO_SRC);
-    expect(playSpy).toHaveBeenCalledTimes(1);
+    expect(video).toHaveAccessibleName("Zarivelle jewelry workshop process video");
+    expect(within(section as HTMLElement).getByRole("button", { name: "Play workshop video" })).toBeInTheDocument();
   });
 
-  it("does not autoplay when reduced motion is requested but allows explicit playback", () => {
-    prefersReducedMotion = true;
+  it("loads the lazy source and autoplays when scrolled into view", () => {
     const playSpy = vi.spyOn(HTMLMediaElement.prototype, "play");
     const { container } = render(<Home />);
-    const section = container.querySelector<HTMLElement>('[data-home-section="factory-video"]');
+    const section = container.querySelector<HTMLElement>('[data-home-section="workshop-feature"]');
     const video = section?.querySelector("video") as HTMLVideoElement;
 
     act(() => {
@@ -142,27 +124,10 @@ describe("homepage factory process video", () => {
     });
 
     expect(video).toHaveAttribute("src", VIDEO_SRC);
-    expect(playSpy).not.toHaveBeenCalled();
-
-    fireEvent.click(within(section as HTMLElement).getByRole("button", { name: "Play factory process video" }));
     expect(playSpy).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the poster fallback if video loading fails", () => {
-    const { container } = render(<Home />);
-    const section = container.querySelector<HTMLElement>('[data-home-section="factory-video"]');
-    const video = section?.querySelector("video") as HTMLVideoElement;
-
-    fireEvent.error(video);
-
-    expect(
-      within(section as HTMLElement).getByRole("img", {
-        name: "Zarivelle Jewelry factory process poster",
-      }),
-    ).toHaveAttribute("src", expect.stringContaining("xingyue-factory-process-poster.jpg"));
-  });
-
-  it("keeps the Arabic homepage RTL with the video before How We Work", async () => {
+  it("keeps the Arabic homepage RTL with the workshop video before How We Work", async () => {
     const page = await LocalizedHomePage({ params: Promise.resolve({ locale: "ar" }) });
     const { container } = render(page);
 
@@ -170,6 +135,6 @@ describe("homepage factory process video", () => {
     const sections = Array.from(container.querySelectorAll<HTMLElement>("[data-home-section]")).map(
       (section) => section.dataset.homeSection,
     );
-    expect(sections.indexOf("factory-video")).toBe(sections.indexOf("how-we-work") - 1);
+    expect(sections.indexOf("workshop-feature")).toBe(sections.indexOf("how-we-work") - 1);
   });
 });

@@ -32,7 +32,7 @@ describe("Phase 4B homepage conversion sections", () => {
     }
   });
 
-  it.each(homeCases)("renders the approved content counts and no image media in $locale", async ({ renderPage }) => {
+  it.each(homeCases)("renders the approved content counts and section media in $locale", async ({ renderPage }) => {
     const page = await renderPage();
     const { container } = render(page as ReactElement);
     const sample = container.querySelector<HTMLElement>('[data-home-section="sample-moq"]');
@@ -42,10 +42,19 @@ describe("Phase 4B homepage conversion sections", () => {
     expect(sample?.querySelectorAll("[data-sample-moq-item]")).toHaveLength(4);
     expect(quality?.querySelectorAll("[data-quality-check]")).toHaveLength(6);
     expect(inquiry?.querySelectorAll("[data-inquiry-field]")).toHaveLength(10);
-    expect(container.querySelectorAll("[data-phase4b-media]")).toHaveLength(0);
-    expect(sample?.querySelector("img")).toBeNull();
-    expect(quality?.querySelector("img")).toBeNull();
-    expect(inquiry?.querySelector("img")).toBeNull();
+    expect(container.querySelectorAll("[data-phase4b-media]")).toHaveLength(3);
+    expect(sample?.querySelector("img")).toHaveAttribute(
+      "src",
+      expect.stringContaining("b2b-sample-packaging.jpg"),
+    );
+    expect(quality?.querySelector("img")).toHaveAttribute(
+      "src",
+      expect.stringContaining("stone-setting.webp"),
+    );
+    expect(inquiry?.querySelector("img")).toHaveAttribute(
+      "src",
+      expect.stringContaining("xingyue-tennis-bracelet.jpg"),
+    );
   });
 
   it.each(homeCases)("marks inquiry preparation fields without changing the form in $locale", async ({ renderPage }) => {
