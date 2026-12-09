@@ -10,7 +10,7 @@ const expectedSectionOrder = [
   "products-capabilities",
   "gemstone-colors",
   "manufacturing-gallery",
-  "factory-video",
+  "workshop-feature",
   "how-we-work",
   "sample-moq",
   "quality-control",

@@ -15,7 +15,6 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { ContactInquiryForm } from "@/components/contact-inquiry-form";
-import { FactoryProcessVideo } from "@/components/factory-process-video";
 import { HomepageGemstoneGallery } from "@/components/homepage-gemstone-gallery";
 import { HomepageManufacturingGallery } from "@/components/homepage-manufacturing-gallery";
 import { HowWeWork } from "@/components/how-we-work";
@@ -28,6 +27,7 @@ import { SampleMoqSection } from "@/components/sample-moq-section";
 import { SectionHeading } from "@/components/section-heading";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { WorkshopVideo } from "@/components/workshop-video";
 import {
   getI18nContent,
   getLocalizedCollectionContent,
@@ -283,6 +283,12 @@ export function LocalizedHome({ locale }: LocalizedPageProps) {
     interest: "other",
   });
   const coreValueIcons = [Gem, Sparkles, ShieldCheck] as const;
+  const heroTileIndices = [1, 3, 4];
+  const heroTiles = heroTileIndices
+    .map((index) => content.home.productCards[index])
+    .filter((card): card is NonNullable<typeof card> & { image: string } =>
+      Boolean(card?.image),
+    );
 
   return (
     <main dir={content.dir} className="min-h-screen bg-[#f8f6ef] text-[#17202a]">
@@ -331,17 +337,36 @@ export function LocalizedHome({ locale }: LocalizedPageProps) {
               ))}
             </div>
           </div>
-          <div className="relative min-h-[320px] overflow-hidden rounded-md border border-[#e3dbcb] bg-[#e9e4d8] shadow-[0_24px_70px_rgba(23,32,42,0.15)] sm:min-h-[420px] lg:min-h-[520px]">
-            <Image
-              src={content.home.heroImage.src}
-              alt={content.home.heroImage.alt}
-              fill
-              loading="eager"
-              priority
-              sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover object-center"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17202a]/18 via-transparent to-transparent" />
+          <div>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-[#e3dbcb] bg-[#e9e4d8] shadow-[0_24px_70px_rgba(23,32,42,0.15)]">
+              <Image
+                src={content.home.heroImage.src}
+                alt={content.home.heroImage.alt}
+                fill
+                loading="eager"
+                priority
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                className="object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17202a]/18 via-transparent to-transparent" />
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-3">
+              {heroTiles.map((card) => (
+                <Link
+                  key={card.title}
+                  href={localizedPath(card.href, locale)}
+                  className="group relative aspect-square overflow-hidden rounded-md border border-[#e3dbcb] bg-[#f4efe3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17202a]"
+                >
+                  <Image
+                    src={card.image}
+                    alt={card.alt ?? card.title}
+                    fill
+                    sizes="(min-width: 1024px) 15vw, 30vw"
+                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -432,7 +457,7 @@ export function LocalizedHome({ locale }: LocalizedPageProps) {
         items={content.home.manufacturingVisuals.items}
       />
 
-      <FactoryProcessVideo
+      <WorkshopVideo
         title={content.home.factoryVideo.title}
         copy={content.home.factoryVideo.copy}
         ctaLabel={content.home.factoryVideo.cta}

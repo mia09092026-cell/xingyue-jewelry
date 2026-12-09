@@ -32,27 +32,32 @@ export function SampleMoqSection({
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading eyebrow={eyebrow} title={title} copy={copy} />
-        {image ? (
-          <div data-phase4b-media className="mb-8 overflow-hidden rounded-md bg-white/70">
-            <Image src={image.src} alt={image.alt} width={1200} height={800} className="h-auto w-full object-cover" />
-          </div>
-        ) : null}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {items.map((item, index) => (
-            <article
-              key={item.title}
-              data-sample-moq-item
-              className="rounded-md border border-[#d8c9aa] bg-white/72 p-6"
+        <div className={image ? "grid gap-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start" : ""}>
+          {image ? (
+            <div
+              data-phase4b-media
+              className="relative aspect-[4/3] overflow-hidden rounded-md bg-white/70 lg:aspect-[4/5]"
             >
-              <div className="mb-5 flex items-center justify-between gap-4">
-                <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#8a734b]">
-                  <bdi dir="ltr">{String(index + 1).padStart(2, "0")}</bdi>
-                </span>
-              </div>
-              <h3 className="font-serif text-2xl leading-snug text-[#17202a]">{item.title}</h3>
-              <p className="mt-4 leading-7 text-[#596575]">{item.copy}</p>
-            </article>
-          ))}
+              <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+            </div>
+          ) : null}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {items.map((item, index) => (
+              <article
+                key={item.title}
+                data-sample-moq-item
+                className="rounded-md border border-[#d8c9aa] bg-white/72 p-6"
+              >
+                <div className="mb-5 flex items-center justify-between gap-4">
+                  <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#8a734b]">
+                    <bdi dir="ltr">{String(index + 1).padStart(2, "0")}</bdi>
+                  </span>
+                </div>
+                <h3 className="font-serif text-2xl leading-snug text-[#17202a]">{item.title}</h3>
+                <p className="mt-4 leading-7 text-[#596575]">{item.copy}</p>
+              </article>
+            ))}
+          </div>
         </div>
         <Link
           href={ctaHref}

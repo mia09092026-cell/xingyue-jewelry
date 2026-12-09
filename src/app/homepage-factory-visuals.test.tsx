@@ -10,7 +10,7 @@ const expectedSectionOrder = [
   "products-capabilities",
   "gemstone-colors",
   "manufacturing-gallery",
-  "factory-video",
+  "workshop-feature",
   "how-we-work",
   "sample-moq",
   "quality-control",
@@ -30,9 +30,9 @@ const gemstoneImages = [
 ];
 
 const manufacturingImages = [
-  "factory-workshop-overview.webp",
-  "jewelry-wax-model-preparation.webp",
-  "manual-gemstone-setting.webp",
+  "casting-trimming.webp",
+  "hand-assembly.webp",
+  "finished-bracelet.webp",
 ];
 
 const homeCases = [

@@ -90,6 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(`${article.updatedAt}T00:00:00.000Z`),
       changeFrequency: "monthly" as const,
       priority: 0.65,
+      images: [absoluteUrl(article.coverImage)],
     })),
     ...collectionLandingPages.filter(({ slug }) => !isLocalizedCollectionSlug(slug)).map(({ slug }) => ({
       url: absoluteUrl(`/collections/${slug}`),
@@ -109,10 +110,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     ...products
       .filter(({ slug }) => isIndexableProduct(slug))
-      .map(({ slug }) => ({
+      .map(({ slug, image, gallery }) => ({
         url: absoluteUrl(`/products/${slug}`),
         changeFrequency: "monthly" as const,
         priority: 0.7,
+        images: [absoluteUrl(image), ...gallery.map(({ src }) => absoluteUrl(src))],
       })),
   ];
 }
