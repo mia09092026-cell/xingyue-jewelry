@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ContactPage from "./page";
 
 function fillRequiredInquiryFields() {
@@ -17,11 +17,15 @@ function fillRequiredInquiryFields() {
 
 describe("Contact inquiry page form", () => {
   beforeEach(() => vi.restoreAllMocks());
+  afterEach(() => vi.unstubAllGlobals());
 
-  it("renders the original core inquiry fields and consent control", () => {
+  it("renders the five required fields and the optional detail fields", () => {
     render(<ContactPage />);
-    for (const label of ["Name", "Company", "Email", "WhatsApp / Phone", "Country", "Product Interest", "Target Quantity or Range", "Custom Requirement", "Message"]) {
+    for (const label of ["Name", "Company", "Email", "Product Interest", "Message"]) {
       expect(screen.getByLabelText(label)).toBeRequired();
+    }
+    for (const label of ["WhatsApp / Phone", "Country", "Target Quantity or Range", "Custom Requirement"]) {
+      expect(screen.getByLabelText(label)).not.toBeRequired();
     }
     for (const removedLabel of ["Business Type", "Target Market", "Reference Image / Design", "Material", "Stone", "Expected Timing"]) {
       expect(screen.queryByLabelText(removedLabel)).not.toBeInTheDocument();
@@ -54,6 +58,28 @@ describe("Contact inquiry page form", () => {
     expect(body).not.toHaveProperty("browserInfo");
     expect(await screen.findByText("Your inquiry has been received. We'll review the project details and respond as soon as possible.")).toBeInTheDocument();
     expect(screen.getByText(/XY-20260628-AB12/i)).toBeInTheDocument();
+  });
+
+  it("fires generate_lead after a successful submit", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true, reference: "XY-20260628-AB12" }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const gtag = vi.fn();
+    vi.stubGlobal("gtag", gtag);
+
+    render(<ContactPage />);
+    fillRequiredInquiryFields();
+    fireEvent.click(screen.getByRole("button", { name: /Submit Inquiry/i }));
+
+    await waitFor(() =>
+      expect(gtag).toHaveBeenCalledWith(
+        "event",
+        "generate_lead",
+        expect.objectContaining({
+          form_name: "contact_inquiry",
+          page_locale: "en",
+        }),
+      ),
+    );
   });
 
   it("keeps entered values and exposes server field errors", async () => {

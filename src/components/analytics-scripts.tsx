@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { AnalyticsEvents } from "@/components/analytics-events";
 
 const DEFAULT_CLARITY_PROJECT_ID = "xuvn5qafkq";
 const DEFAULT_GA_MEASUREMENT_ID = "G-WXLRBL27DQ";
@@ -48,6 +49,7 @@ export function AnalyticsScripts() {
           <Script id="ga4-init" strategy="afterInteractive">
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","${gaMeasurementId}");`}
           </Script>
+          <AnalyticsEvents />
         </>
       ) : null}
     </>

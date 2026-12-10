@@ -9,6 +9,7 @@ import {
   type ContactInquiryFieldErrors,
   type ContactInquiryLegacyField,
 } from "@/lib/contact-inquiry";
+import { trackEvent } from "@/lib/analytics";
 import { buildInquiryEmailUrl, contactSourceFromPath, normalizeInterest, normalizeSource, productInterestLabel } from "@/lib/contact-links";
 import type { ContactFormCopy } from "@/content/i18n";
 import type { SupportedLocale } from "@/lib/i18n";
@@ -378,11 +379,11 @@ const formFields: Array<{ field: ContactInquiryField; required?: boolean; dir?: 
   { field: "name", required: true },
   { field: "companyOrBrand", required: true },
   { field: "email", required: true, dir: "ltr" },
-  { field: "whatsapp", required: true, dir: "ltr" },
-  { field: "destinationCountry", required: true },
+  { field: "whatsapp", dir: "ltr" },
+  { field: "destinationCountry" },
   { field: "productInterest", required: true },
-  { field: "targetQuantity", required: true, dir: "ltr" },
-  { field: "packagingRequirements", required: true },
+  { field: "targetQuantity", dir: "ltr" },
+  { field: "packagingRequirements" },
 ];
 
 export function ContactInquiryForm({ content, emailHref, locale = "en", sourcePath }: ContactInquiryFormProps) {
@@ -466,6 +467,14 @@ export function ContactInquiryForm({ content, emailHref, locale = "en", sourcePa
       }
 
       setSubmitState({ status: "success", message: effectiveContent.successMessage, reference: payload.reference });
+      if (!honeypot.trim()) {
+        trackEvent("generate_lead", {
+          form_name: "contact_inquiry",
+          page_locale: locale,
+          lead_source: linkContext.source || "direct",
+          form_location: sourcePath || window.location.pathname,
+        });
+      }
     } catch {
       setSubmitState({ status: "error", message: effectiveContent.errorMessages.network_error });
       window.setTimeout(() => errorSummaryRef.current?.focus(), 0);
