@@ -107,11 +107,7 @@ const requiredFields: ContactInquiryField[] = [
   "name",
   "email",
   "companyOrBrand",
-  "whatsapp",
   "productInterest",
-  "targetQuantity",
-  "destinationCountry",
-  "packagingRequirements",
   "message",
 ];
 

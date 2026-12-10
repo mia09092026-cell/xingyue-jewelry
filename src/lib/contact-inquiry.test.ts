@@ -41,11 +41,7 @@ describe("contact inquiry data model", () => {
         name: "required",
         email: "required",
         companyOrBrand: "required",
-        whatsapp: "required",
         productInterest: "required",
-        targetQuantity: "required",
-        destinationCountry: "required",
-        packagingRequirements: "required",
         message: "required",
       },
     });
