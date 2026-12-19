@@ -84,6 +84,10 @@ describe("SEO foundations", () => {
     );
   });
 
+  it("serves original images instead of using the Vercel image optimizer", () => {
+    expect(nextConfig.images?.unoptimized).toBe(true);
+  });
+
   it("uses the products route as canonical with complete language alternates", async () => {
     expect(productsMetadata.alternates).toEqual({
       canonical: "https://zarivelle.com/products",

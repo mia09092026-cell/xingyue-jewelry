@@ -2,10 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 86400,
-    // The site is capped at max-w-7xl; a 3840px candidate only wastes bytes.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Vercel's free image optimization quota (5,000/month) is exhausted every month.
+    // Serve the original files from public/ (98% WebP, <500 KB each) via the CDN
+    // instead of generating /_next/image variants. next/image lazy loading and
+    // width/height reservation still apply.
+    unoptimized: true,
   },
   async redirects() {
     return [
