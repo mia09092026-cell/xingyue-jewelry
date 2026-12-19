@@ -30,20 +30,20 @@ const heroRing =
 const ringImage = heroRing?.image ?? "/images/b2b-sample-packaging.jpg";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Wholesale 925 Sterling Silver Rings | Moissanite & Gemstone Rings",
+  title: "Wholesale 925 Sterling Silver Rings with Stones | Zarivelle",
   description:
-    "Source ready-stock 925 sterling silver rings from a Wuzhou jewelry workshop: moissanite, lab-grown gemstone and CZ styles. Mix in-stock rings to USD 800; custom production from 30 pieces per design.",
+    "Source ready-stock 925 sterling silver rings with stones from a Wuzhou jewelry workshop: moissanite and lab-grown gemstone styles. Mix in-stock rings to USD 800; custom production from 30 pieces per design.",
   path: "/wholesale/925-silver-rings",
   image: ringImage,
 });
 
 const specs = [
   ["Metal", "925 sterling silver; rhodium or 18K gold plating"],
-  ["Stones", "Moissanite, CZ, lab-grown colored gemstone or lab-grown diamond by order"],
+  ["Stones", "Moissanite, lab-grown colored gemstone or lab-grown diamond by order"],
   ["Ring sizes", "US 5–10 in stock; custom sizes confirmed by order"],
   ["Finish", "Rhodium, white gold tone, yellow gold tone or rose gold tone"],
   ["MOQ", "Ready stock: USD 800 total, mix any in-stock styles. Custom: 30 pcs per design"],
-  ["Lead time", "In-stock dispatch; custom production confirmed per order (typically 15–25 days after approval)"],
+  ["Lead time", "In-stock dispatch; custom production timing confirmed per order"],
   ["Packaging", "Poly bag, pouch, gift box or private-label packaging"],
   ["QC", "Stone matching, setting check, plating, size and pre-shipment photos"],
 ];
@@ -55,7 +55,7 @@ const customization = [
   },
   {
     title: "Stone type and size",
-    copy: "Moissanite, CZ, lab-grown colored stones and lab-grown diamonds can be quoted by cut, size, color and matching requirements.",
+    copy: "Moissanite, lab-grown colored stones and lab-grown diamonds can be quoted by cut, size, color and matching requirements.",
   },
   {
     title: "Plating and finish",
@@ -95,9 +95,9 @@ const faqs = [
       "Yes. Ready-stock rings can be mixed across solitaire, halo, eternity and statement styles to reach the USD 800 order minimum.",
   },
   {
-    question: "Are the stones moissanite or cubic zirconia?",
+    question: "Are the stones moissanite or lab-grown gemstones?",
     answer:
-      "Both options are available. Stone type is confirmed per SKU before quotation; lab-grown colored gemstones and lab-grown diamonds can also be quoted.",
+      "The range is quoted in moissanite, lab-grown colored gemstones or lab-grown diamonds. Stone type is confirmed per SKU before quotation.",
   },
   {
     question: "Can I order one sample before a full run?",
@@ -117,7 +117,7 @@ const faqs = [
   {
     question: "How long does production take?",
     answer:
-      "In-stock rings are prepared for dispatch after payment and stock confirmation. Custom production is typically 15–25 days after sample approval, confirmed per order.",
+      "In-stock rings are prepared for dispatch after payment and stock confirmation. Custom production timing is confirmed per order after sample approval.",
   },
 ];
 
@@ -136,7 +136,7 @@ export default function SilverRingsWholesalePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Wholesale 925 Sterling Silver Rings",
+          name: "Wholesale 925 Sterling Silver Rings with Stones",
           itemListElement: rings.map((product, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -163,7 +163,7 @@ export default function SilverRingsWholesalePage() {
 
       <PageHero
         eyebrow="Wholesale 925 Silver Rings"
-        title="Wholesale 925 Sterling Silver Rings"
+        title="Wholesale 925 Sterling Silver Rings with Stones"
         subtitle="Ready-stock moissanite and gemstone rings from Wuzhou — mix styles to USD 800, or move to 30-piece custom production with your logo and packaging."
       >
         <Link
@@ -188,7 +188,7 @@ export default function SilverRingsWholesalePage() {
             <SectionHeading
               eyebrow="Factory-Direct Rings"
               title="Finished 925 silver rings for boutiques and online sellers."
-              copy="Zarivelle is a jewelry workshop in Wuzhou, Guangxi, supplying finished 925 sterling silver rings to boutiques, online sellers and emerging brands. The range covers solitaire, halo, eternity, cluster and statement styles set with moissanite, lab-grown colored gemstones, CZ or lab-grown diamonds."
+              copy="Zarivelle is a jewelry workshop in Wuzhou, Guangxi, supplying finished 925 sterling silver rings to boutiques, online sellers and emerging brands. The range covers solitaire, halo, eternity, cluster and statement styles set with moissanite, lab-grown colored gemstones or lab-grown diamonds."
             />
             <div className="mt-8 space-y-5 leading-8 text-[#596575]">
               <p>
@@ -207,7 +207,7 @@ export default function SilverRingsWholesalePage() {
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
                 "Ready stock — mix any in-stock styles",
-                "Moissanite, CZ and lab-grown stone options",
+                "Moissanite and lab-grown stone options",
                 "US 5–10 stock sizes; custom sizes by order",
                 "Rhodium and 18K gold-tone plating",
               ].map((item) => (

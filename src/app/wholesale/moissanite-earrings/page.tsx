@@ -41,13 +41,13 @@ export const metadata: Metadata = createPageMetadata({
 
 const specs = [
   ["Metal", "925 sterling silver; rhodium or 18K gold plating"],
-  ["Stones", "Moissanite, CZ, lab-grown colored gemstone or lab-grown diamond by order"],
+  ["Stones", "Moissanite, lab-grown colored gemstone or lab-grown diamond by order"],
   ["Styles", "Round, halo, heart, butterfly, square, cushion and clover studs"],
   ["Backings", "Push back (butterfly) or screw back; confirmed per SKU"],
   ["Size", "Common 3–8 mm stone sizes; exact dimensions confirmed per SKU"],
   ["Finish", "Rhodium, white gold tone, yellow gold tone or rose gold tone"],
   ["MOQ", "Ready stock: USD 800 total, mix any in-stock styles. Custom: 30 pcs per design"],
-  ["Lead time", "In-stock dispatch; custom production confirmed per order (typically 15–25 days after approval)"],
+  ["Lead time", "In-stock dispatch; custom production timing confirmed per order"],
   ["Packaging", "Earring card, poly bag, pouch, gift box or private-label packaging"],
   ["QC", "Pair matching, stone setting, post and backing check, weight and plating"],
 ];
@@ -121,7 +121,7 @@ const faqs = [
   {
     question: "How long does production take?",
     answer:
-      "In-stock earrings are prepared for dispatch after payment and stock confirmation. Custom production is typically 15–25 days after sample approval, confirmed per order.",
+      "In-stock earrings are prepared for dispatch after payment and stock confirmation. Custom production timing is confirmed per order after sample approval.",
   },
 ];
 

@@ -47,7 +47,7 @@ const specs = [
   ["Clasp", "Lobster clasp, box clasp or spring ring; confirmed per SKU"],
   ["Finish", "Rhodium, white gold tone, yellow gold tone or rose gold tone"],
   ["MOQ", "Ready stock: USD 800 total, mix any in-stock styles. Custom: 30 pcs per design"],
-  ["Lead time", "In-stock dispatch; custom production confirmed per order (typically 15–25 days after approval)"],
+  ["Lead time", "In-stock dispatch; custom production timing confirmed per order"],
   ["Packaging", "Poly bag, pouch, gift box or private-label packaging"],
   ["QC", "Length, clasp function, stone setting, flexibility and plating check"],
 ];
@@ -121,7 +121,7 @@ const faqs = [
   {
     question: "How long does production take?",
     answer:
-      "In-stock bracelets are prepared for dispatch after payment and stock confirmation. Custom production is typically 15–25 days after sample approval, confirmed per order.",
+      "In-stock bracelets are prepared for dispatch after payment and stock confirmation. Custom production timing is confirmed per order after sample approval.",
   },
 ];
 

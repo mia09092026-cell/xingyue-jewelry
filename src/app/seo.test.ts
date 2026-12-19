@@ -75,6 +75,8 @@ describe("SEO foundations", () => {
     expect(redirects).toEqual(
       expect.arrayContaining([
         { source: "/collections", destination: "/products", permanent: true },
+        { source: "/es/collections/moissanite-wholesale", destination: "/es/products", permanent: true },
+        { source: "/ar/collections/moissanite-wholesale", destination: "/ar/products", permanent: true },
         { source: "/es/collections", destination: "/es/products", permanent: true },
         { source: "/ar/collections", destination: "/ar/products", permanent: true },
       ]),
